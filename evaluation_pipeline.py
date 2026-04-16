@@ -141,15 +141,16 @@ def evaluate_models(models, X, y, cv=5, random_state=42):
         })
 
     return pd.DataFrame(results).sort_values(by="f1_mean", ascending=False)
+
 def final_evaluation(pipeline, X_train, X_test, y_train, y_test):
     pipeline.fit(X_train, y_train)
     y_pred = pipeline.predict(X_test)
     
     return {
-        "Accuracy": accuracy_score(y_test, y_pred),
-        "Precision": precision_score(y_test, y_pred),
-        "Recall": recall_score(y_test, y_pred),
-        "F1 Score": f1_score(y_test, y_pred)
+        "accuracy": accuracy_score(y_test, y_pred),
+        "precision": precision_score(y_test, y_pred),
+        "recall": recall_score(y_test, y_pred),
+        "f1": f1_score(y_test, y_pred)
     }, y_pred
 
 # --- 5. MAIN EXECUTION ---
