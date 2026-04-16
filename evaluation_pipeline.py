@@ -145,13 +145,13 @@ def evaluate_models(models, X, y, cv=5, random_state=42):
 def final_evaluation(pipeline, X_train, X_test, y_train, y_test):
     pipeline.fit(X_train, y_train)
     y_pred = pipeline.predict(X_test)
-    
+
     return {
         "accuracy": accuracy_score(y_test, y_pred),
         "precision": precision_score(y_test, y_pred),
         "recall": recall_score(y_test, y_pred),
         "f1": f1_score(y_test, y_pred)
-    }, y_pred
+    }
 
 # --- 5. MAIN EXECUTION ---
 
